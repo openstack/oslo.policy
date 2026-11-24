@@ -39,7 +39,7 @@ Options
 
 .. option:: --is_admin
 
-    Set ``is_admin=True`` on the credentials used for the evaluation.
+    Set ``is_admin`` to ``True`` on the credentials used for the evaluation.
 
 .. option:: --nois_admin
 
@@ -66,18 +66,18 @@ Test all of Nova's policy with an admin token:
 .. code-block:: bash
 
    oslopolicy-checker \
-     --policy /opt/stack/nova/etc/nova/policy.yaml
+     --policy /opt/stack/nova/etc/nova/policy.yaml \
      --access sample_data/auth_v3_token_admin.json
 
 Test the ``compute_extension:flavorextraspecs:index`` rule in Nova's policy
-with the admin member token and ``is_admin`` set to ``True``:
+with the admin member token and ``is_admin`` set:
 
 .. code-block:: bash
 
    oslopolicy-checker \
      --policy /opt/stack/nova/etc/nova/policy.yaml \
      --access sample_data/auth_v3_token_admin.json \
-     --is_admin=true --rule compute_extension:flavorextraspecs:index
+     --is_admin --rule compute_extension:flavorextraspecs:index
 
 Test the ``compute_extension:flavorextraspecs:index`` rule in Nova's policy
 with the plain member token:
